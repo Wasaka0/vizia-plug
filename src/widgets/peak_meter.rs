@@ -146,19 +146,12 @@ where
         let border_color = cx.border_color();
         let border_width = cx.border_width();
 
-        let mut path = vg::Path::new();
-        {
-            let x = bounds.x + border_width / 2.0;
-            let y = bounds.y + border_width / 2.0;
-            let w = bounds.w - border_width;
-            let h = bounds.h - border_width;
-            path.move_to((x, y));
-            path.line_to((x, y + h));
-            path.line_to((x + w, y + h));
-            path.line_to((x + w, y));
-            path.line_to((x, y));
-            path.close();
-        }
+        let x = bounds.x + border_width / 2.0;
+        let y = bounds.y + border_width / 2.0;
+        let w = bounds.w - border_width;
+        let h = bounds.h - border_width;
+        let rect = vg::Rect::from_xywh(x, y, w, h);
+        let mut path = vg::Path::rect(rect,None);
 
         // Fill with background color
         let mut paint = vg::Paint::default();
@@ -186,9 +179,8 @@ where
 
             // femtovg draws paths centered on these coordinates, so in order to be pixel perfect we
             // need to account for that. Otherwise the ticks will be 2px wide instead of 1px.
-            let mut path = vg::Path::new();
-            path.move_to((tick_x as f32 + (dpi_scale / 2.0), bar_bounds.top()));
-            path.line_to((tick_x as f32 + (dpi_scale / 2.0), bar_bounds.bottom()));
+            let x = tick_x as f32 + (dpi_scale / 2.0);
+            let mut path = vg::Path::line(vg::Point::new(x, bar_bounds.top()),vg::Point::new(x, bar_bounds.bottom()));
 
             let grayscale_color = 0.3 + ((1.0 - tick_fraction) * 0.5);
             let mut paint = vg::Paint::default();
@@ -213,9 +205,8 @@ where
             // femtovg draws paths centered on these coordinates, so in order to be pixel perfect we
             // need to account for that. Otherwise the ticks will be 2px wide instead of 1px.
             let peak_x = db_to_x_coord(peak_dbfs);
-            let mut path = vg::Path::new();
-            path.move_to((peak_x + (dpi_scale / 2.0), bar_bounds.top()));
-            path.line_to((peak_x + (dpi_scale / 2.0), bar_bounds.bottom()));
+            let x = peak_x + (dpi_scale / 2.0);
+            let mut path = vg::Path::line(vg::Point::new(x, bar_bounds.top()),vg::Point::new(x, bar_bounds.bottom()));
 
             let mut paint = vg::Paint::default();
             paint.set_color4f(vg::Color4f::new(0.3, 0.3, 0.3, 1.0), None);
