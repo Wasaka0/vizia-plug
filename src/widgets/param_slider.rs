@@ -456,7 +456,7 @@ impl View for ParamSlider {
                     self.drag_active = true;
                     cx.capture();
                     // NOTE: Otherwise we don't get key up events
-                    cx.focus();
+                    //cx.focus();
                     cx.set_active(true);
 
                     // When holding down shift while clicking on a parameter we want to granuarly
